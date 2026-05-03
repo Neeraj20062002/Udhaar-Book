@@ -1,0 +1,221 @@
+Build a full-stack web application called "UdhaarBook" (Personal Money Tracking App).
+
+IMPORTANT:
+- This is NOT a design tool or demo app.
+- This is a real working product with backend, frontend, and PDF export.
+- The app must run without errors.
+- No placeholder code. No incomplete features.
+
+========================
+TECH STACK
+========================
+
+Backend:
+- Node.js with Express
+- SQLite database using sqlite3
+
+Frontend:
+- React (Vite)
+- Simple clean CSS (no frameworks)
+
+Enable CORS in backend.
+
+========================
+CORE PURPOSE
+========================
+
+Track money given and received between people.
+Show balances, due tracking, and downloadable proof (PDF).
+
+========================
+DATABASE SCHEMA
+========================
+
+Table: persons
+- id (primary key)
+- name (string, required)
+- mobile (string, optional)
+- balance (number, default 0)
+- status ("active" or "settled")
+- is_archived (boolean, default false)
+
+Table: transactions
+- id (primary key)
+- person_id (foreign key)
+- amount (number > 0)
+- type ("given" or "received")
+- payment_method ("cash", "upi", "bank", "other")
+- transaction_date (date in YYYY-MM-DD)
+- due_date (date, optional, YYYY-MM-DD)
+- status ("pending", "completed")
+- note (text)
+
+Create index on transactions.person_id.
+
+========================
+VALIDATION RULES
+========================
+
+- name cannot be empty
+- amount must be positive
+- type must be "given" or "received"
+- payment_method must be one of: cash, upi, bank, other
+- person_id must exist
+
+Return proper HTTP status codes:
+- 400 for invalid input
+- 404 if not found
+- 500 for server errors
+
+========================
+BUSINESS LOGIC
+========================
+
+When adding a transaction:
+- If type = "given", increase person's balance
+- If type = "received", decrease balance
+
+CRITICAL:
+When updating or deleting a transaction:
+- Recalculate the person's balance from ALL transactions
+- Do NOT rely on incremental updates
+
+After calculation:
+- If balance == 0 → status = "settled"
+- Else → status = "active"
+
+Running balance:
+- Always calculate by sorting transactions by transaction_date ascending
+- given = +amount
+- received = -amount
+
+========================
+DUE DATE LOGIC
+========================
+
+- If no due_date → ignore
+- If due_date within next 2 days AND status = pending → "Due Soon"
+- If current date > due_date AND status = pending → "Overdue"
+
+========================
+BACKEND APIs
+========================
+
+Persons:
+- GET /persons (exclude archived, sorted by highest balance descending)
+- GET /persons/:id (include transactions sorted by date)
+- POST /persons
+- PUT /persons/:id
+- DELETE /persons/:id (soft delete → set is_archived = true)
+
+Transactions:
+- POST /transactions
+- PUT /transactions/:id
+- DELETE /transactions/:id
+
+PDF:
+- GET /persons/:id/pdf
+
+Return PDF with:
+- Content-Type: application/pdf
+- Content-Disposition: attachment
+
+========================
+PDF CONTENT
+========================
+
+Generate using pdfkit.
+
+Include:
+- Header: App name, person name, mobile, current date
+- Summary:
+  - total_given = sum of all "given"
+  - total_received = sum of all "received"
+  - balance = total_given - total_received
+
+Transaction table:
+- date
+- type
+- amount
+- payment method
+- note
+- running balance
+
+========================
+FRONTEND PAGES
+========================
+
+1. Dashboard:
+- Show:
+  total given
+  total received
+  total pending
+  overdue amount
+- List persons:
+  name, balance, status
+- Search by name
+- Sort by highest balance first
+- Handle empty state ("No records yet")
+
+2. Person Detail Page:
+- Show:
+  name, mobile, balance
+- List transactions sorted by date
+- Show running balance
+- Highlight:
+  overdue (red)
+  due soon (yellow)
+- Buttons:
+  Add Transaction
+  Download PDF
+  Mark as Settled (sets balance to 0 and status to settled)
+
+- Handle empty state ("No transactions yet")
+
+3. Add Person Page:
+- name (required)
+- mobile (optional)
+
+4. Add Transaction Page:
+- amount
+- type (given / received)
+- payment method (dropdown)
+- transaction date (YYYY-MM-DD)
+- due date (optional)
+- note
+
+========================
+UI REQUIREMENTS
+========================
+
+- Minimal, clean UI
+- Background: #F9FAFB
+- Text: #111827
+- Green for positive (money to receive)
+- Red for negative (money owed)
+- Large readable numbers
+- Mobile responsive
+
+========================
+PROJECT STRUCTURE
+========================
+
+- /backend (Express app, DB, routes, PDF logic)
+- /frontend (React app)
+
+========================
+INTEGRATION
+========================
+
+- Use a base API URL (e.g., http://localhost:3000)
+- Ensure frontend connects correctly to backend APIs
+
+========================
+FINAL REQUIREMENT
+========================
+
+- App must run successfully
+- Backend and frontend must work together
+- Provide commands to run both
+- No broken routes
+- No missing features

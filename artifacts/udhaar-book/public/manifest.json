@@ -1,0 +1,33 @@
+{
+  "name": "UdhaarBook",
+  "short_name": "UdhaarBook",
+  "description": "Digital Khata — Track money you gave and received",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#065F46",
+  "theme_color": "#065F46",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "utilities"],
+  "lang": "en-IN",
+  "dir": "ltr"
+}

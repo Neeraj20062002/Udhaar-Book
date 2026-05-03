@@ -1,0 +1,132 @@
+Update the UI text across the entire UdhaarBook app to improve clarity and simplicity.
+
+Follow these rules strictly:
+- Use simple, short phrases (1–3 words)
+- Remove all financial jargon (CR, DR, debit, credit)
+- Keep wording consistent across dashboard, person page, and PDF
+- Prefer clarity over technical correctness
+
+========================
+DASHBOARD CARDS
+========================
+
+Replace:
+"You’re Owed" → "To get"
+"You Owe" → "To pay"
+Keep:
+"Net Balance"
+"Overdue Amount"
+
+========================
+PERSON LIST (DASHBOARD)
+========================
+
+- Remove any text like "Owed to you"
+- Show only amount + color (green/red)
+- Replace "All cleared" → "Cleared"
+
+========================
+PERSON DETAIL PAGE
+========================
+
+Replace:
+"Current Balance" → "Balance"
+"You’ll receive" → "To get"
+"You’ll pay" → "To pay"
+
+========================
+TRANSACTION TABLE HEADERS
+========================
+
+Replace:
+"Given (DR)" → "You gave"
+"Received (CR)" → "You got"
+"Running Bal" → "Balance after"
+
+========================
+RUNNING BALANCE COLUMN
+========================
+
+- Remove CR / DR completely
+- Show only:
+  ₹ amount + color (green = to get, red = to pay)
+
+========================
+DUE DATE TEXT
+========================
+
+Replace static dates like:
+"Due: 2 May 2026"
+
+With dynamic text:
+- If overdue → "Overdue since 2 May"
+- If near → "Due tomorrow" or "Due in 1 day"
+
+Replace:
+"Pending" → "Not paid"
+
+Keep badges:
+- "Overdue" (red)
+- "Due soon" (yellow)
+
+========================
+BUTTON TEXT
+========================
+
+Replace:
+"Add Person" → "+ Add person"
+"Add Transaction" → "+ Add entry"
+"Edit Details" → "Edit person"
+"Mark as Settled" → "Mark as cleared"
+"Download PDF" → "Download statement"
+
+========================
+SEARCH
+========================
+
+Replace:
+"Search by name..." → "Search people..."
+
+========================
+PDF TEXT
+========================
+
+Title:
+"UdhaarBook Statement"
+
+Replace:
+"Total Given" → "You gave"
+"Total Received" → "You got"
+"Net Balance" → "Final balance"
+
+========================
+EMPTY STATES
+========================
+
+Replace:
+"No records yet" → "No people yet. Add your first one."
+"No transactions yet" → "No entries yet. Add your first entry."
+
+========================
+MICRO TEXT
+========================
+
+Replace:
+"Partial return" → "Partially paid"
+
+========================
+REMOVE COMPLETELY
+========================
+
+- Remove CR / DR everywhere
+- Remove "Owed to you"
+- Remove "Made with Replit" badge
+- Remove any financial jargon
+
+========================
+FINAL REQUIREMENT
+========================
+
+- Ensure all pages use consistent wording
+- Ensure UI still renders correctly after changes
+- Do not break functionality
